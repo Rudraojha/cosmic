@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cosmic-watch",
+  "compatibility_date": "2024-01-01",
+  "pages_build_output_dir": "./dist",
+  "compatibility_flags": ["nodejs_compat"],
+  
+  // D1 Database for user data and tracked asteroids
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cosmic-watch-db",
+      "database_id": "your-database-id" // Will be replaced after creation
+    }
+  ],
+  
+  // KV Namespace for session storage and cache
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "your-kv-id", // Will be replaced after creation
+      "preview_id": "your-kv-preview-id"
+    }
+  ]
+}

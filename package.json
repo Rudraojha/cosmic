@@ -1,0 +1,38 @@
+{
+  "name": "webapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cosmic Watch - Real-time Near-Earth Object monitoring using Cloudflare Workers, D1, KV, and NASA API",
+  "scripts": {
+    "dev": "vite",
+    "dev:pages": "wrangler pages dev dist --ip 0.0.0.0 --port 3000",
+    "dev:d1": "wrangler pages dev dist dist --d1=cosmic-watch-db --local --ip 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name cosmic-watch",
+
+    "db:create": "wrangler d1 create cosmic-watch-db",
+    "db:migrate:local": "wrangler d1 migrations apply cosmic-watch-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply cosmic-watch-db",
+    "db:seed": "wrangler d1 execute cosmic-watch-db --local --file=./seed.sql",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local",
+
+    "kv:create": "wrangler kv:namespace create cosmic_watch_kv",
+    "kv:create:preview": "wrangler kv:namespace create cosmic_watch_kv --preview",
+
+    "test": "curl http://localhost:3000"
+  },
+  "dependencies": {
+    "hono": "^4.11.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "@hono/vite-cloudflare-pages": "^0.4.2",
+    "@hono/vite-dev-server": "^0.17.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.7",
+    "wrangler": "^3.101.0"
+  }
+}
